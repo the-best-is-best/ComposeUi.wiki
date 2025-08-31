@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AdaptiveDatePickerState</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+    <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../styles/font-jb-sans-auto.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer="defer"></script>
+</head>
+<body>
+    <div class="root">
+    <nav class="navigation theme-dark" id="navigation-wrapper">
+            <a class="library-name--link" href="../../../index.html">
+                    KAdaptiveUI
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <div class="filter-section filter-section_loading" id="filter-section">
+                <button class="platform-tag platform-selector common-like" data-active=""
+                        data-filter=":KAdaptiveUI:dokkaHtml/appleMain">apple</button>
+                <button class="platform-tag platform-selector common-like" data-active=""
+                        data-filter=":KAdaptiveUI:dokkaHtml/commonMain">common</button>
+                <button class="platform-tag platform-selector common-like" data-active=""
+                        data-filter=":KAdaptiveUI:dokkaHtml/materialMain">material</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox">
+                    <div class="dropdown--header"><span>Platform filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close platform filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":KAdaptiveUI:dokkaHtml/appleMain"
+                                       data-filter=":KAdaptiveUI:dokkaHtml/appleMain"/>
+                                <span class="checkbox--icon"></span>
+                                apple
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":KAdaptiveUI:dokkaHtml/commonMain"
+                                       data-filter=":KAdaptiveUI:dokkaHtml/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":KAdaptiveUI:dokkaHtml/materialMain"
+                                       data-filter=":KAdaptiveUI:dokkaHtml/materialMain"/>
+                                <span class="checkbox--icon"></span>
+                                material
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </div>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </nav>
+        <div id="container">
+            <div class="sidebar" id="leftColumn">
+                <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                    <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                        data-role="dropdown-listbox">
+                        <div class="dropdown--header">
+                            <span>
+                                    KAdaptiveUI
+                            </span>
+                            <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                                <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                            </button>
+                        </div>
+                        <div class="sidebar--inner" id="sideMenu"></div>
+                    </ul>
+                    <div class="dropdown--overlay"></div>
+                </div>
+            </div>
+            <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="KAdaptiveUI::io.github.tbib.kadaptiveui.date_picker/AdaptiveDatePickerState///PointingToDeclaration//-1736706185">
+  <div class="breadcrumbs"><a href="../../../index.html">KAdaptiveUI</a><span class="delimiter">/</span><a href="../index.html">io.github.tbib.kadaptiveui.date_picker</a><span class="delimiter">/</span><span class="current">AdaptiveDatePickerState</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Adaptive</span><wbr></wbr><span>Date</span><wbr></wbr><span>Picker</span><wbr></wbr><span><span>State</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="androidx.compose.runtime/Stable///PointingToDeclaration/"><span class="token annotation builtin">Stable</span></span></div></div><span class="token keyword">actual </span><span class="token keyword">class </span><a href="index.html">AdaptiveDatePickerState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>initialSelectedDateMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>initialDisplayedMonthMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>yearRange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>initialMaterialDisplayMode<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>initialUIKitDisplayMode<span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">A state object that can be hoisted to observe the date picker state. See <a href="../remember-adaptive-date-picker-state.html">rememberAdaptiveDatePickerState</a>.</p><p class="paragraph">The state's <a href="selected-date-millis.html">selectedDateMillis</a> will provide a timestamp that represents the <i>start</i> of the day.</p><h4 class="">Parameters</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Selected</span><wbr></wbr><span>Date</span><wbr></wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">timestamp in <i>UTC</i> milliseconds from the epoch that represents an initial selection of a date. Provide a <code class="lang-kotlin">null</code> to indicate no selection. Note that the state's <a href="selected-date-millis.html">selectedDateMillis</a> will provide a timestamp that represents the <i>start</i> of the day, which may be different than the provided initialSelectedDateMillis.</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Displayed</span><wbr></wbr><span>Month</span><wbr></wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">timestamp in <i>UTC</i> milliseconds from the epoch that represents an initial selection of a month to be displayed to the user. In case <code class="lang-kotlin">null</code> is provided, the displayed month would be the current one.</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>year</span><wbr></wbr><span><span>Range</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a> that holds the year range that the date picker will be limited to</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Material</span><wbr></wbr><span>Display</span><wbr></wbr><span><span>Mode</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an initial <span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span> that this state will hold</p></div></div></div></div></div><h4 class="">See also</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../remember-adaptive-date-picker-state.html"><span>remember</span><wbr></wbr><span>Adaptive</span><wbr></wbr><span>Date</span><wbr></wbr><span>Picker</span><wbr></wbr><span><span>State</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Throws</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html"><span>Illegal</span><wbr></wbr><span>Argument</span><wbr></wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if the initial selected date or displayed month represent a year that is out of the year range.</p></div></div></div></div></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="androidx.compose.runtime/Stable///PointingToDeclaration/"><span class="token annotation builtin">Stable</span></span></div></div><span class="token keyword">expect </span><span class="token keyword">class </span><a href="index.html">AdaptiveDatePickerState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialSelectedDateMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">initialDisplayedMonthMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">yearRange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter ">initialMaterialDisplayMode<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span><span class="token punctuation">, </span></span><span class="parameter ">initialUIKitDisplayMode<span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">A state object that can be hoisted to observe the date picker state. See <a href="../remember-adaptive-date-picker-state.html">rememberAdaptiveDatePickerState</a>.</p><p class="paragraph">The state's <a href="selected-date-millis.html">selectedDateMillis</a> will provide a timestamp that represents the <i>start</i> of the day.</p><h4 class="">Parameters</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Selected</span><wbr></wbr><span>Date</span><wbr></wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">timestamp in <i>UTC</i> milliseconds from the epoch that represents an initial selection of a date. Provide a <code class="lang-kotlin">null</code> to indicate no selection. Note that the state's <a href="selected-date-millis.html">selectedDateMillis</a> will provide a timestamp that represents the <i>start</i> of the day, which may be different than the provided initialSelectedDateMillis.</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Displayed</span><wbr></wbr><span>Month</span><wbr></wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">timestamp in <i>UTC</i> milliseconds from the epoch that represents an initial selection of a month to be displayed to the user. In case <code class="lang-kotlin">null</code> is provided, the displayed month would be the current one.</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>year</span><wbr></wbr><span><span>Range</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a> that holds the year range that the date picker will be limited to</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Material</span><wbr></wbr><span>Display</span><wbr></wbr><span><span>Mode</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an initial <span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span> that this state will hold</p></div></div></div></div></div><h4 class="">See also</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../remember-adaptive-date-picker-state.html"><span>remember</span><wbr></wbr><span>Adaptive</span><wbr></wbr><span>Date</span><wbr></wbr><span>Picker</span><wbr></wbr><span><span>State</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Throws</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html"><span>Illegal</span><wbr></wbr><span>Argument</span><wbr></wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if the initial selected date or displayed month represent a year that is out of the year range.</p></div></div></div></div></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="androidx.compose.runtime/Stable///PointingToDeclaration/"><span class="token annotation builtin">Stable</span></span></div></div><span class="token keyword">actual </span><span class="token keyword">class </span><a href="index.html">AdaptiveDatePickerState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">val </span>initialSelectedDateMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>initialDisplayedMonthMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>yearRange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>initialMaterialDisplayMode<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>initialUIKitDisplayMode<span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></span></span><span class="token punctuation">)</span></div><p class="paragraph">A state object that can be hoisted to observe the date picker state. See <a href="../remember-adaptive-date-picker-state.html">rememberAdaptiveDatePickerState</a>.</p><p class="paragraph">The state's <a href="selected-date-millis.html">selectedDateMillis</a> will provide a timestamp that represents the <i>start</i> of the day.</p><h4 class="">Parameters</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Selected</span><wbr></wbr><span>Date</span><wbr></wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">timestamp in <i>UTC</i> milliseconds from the epoch that represents an initial selection of a date. Provide a <code class="lang-kotlin">null</code> to indicate no selection. Note that the state's <a href="selected-date-millis.html">selectedDateMillis</a> will provide a timestamp that represents the <i>start</i> of the day, which may be different than the provided initialSelectedDateMillis.</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Displayed</span><wbr></wbr><span>Month</span><wbr></wbr><span><span>Millis</span></span></u></div></span></div><div><div class="title"><p class="paragraph">timestamp in <i>UTC</i> milliseconds from the epoch that represents an initial selection of a month to be displayed to the user. In case <code class="lang-kotlin">null</code> is provided, the displayed month would be the current one.</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>year</span><wbr></wbr><span><span>Range</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a> that holds the year range that the date picker will be limited to</p></div></div></div></div><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>initial</span><wbr></wbr><span>Material</span><wbr></wbr><span>Display</span><wbr></wbr><span><span>Mode</span></span></u></div></span></div><div><div class="title"><p class="paragraph">an initial <span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span> that this state will hold</p></div></div></div></div></div><h4 class="">See also</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="../remember-adaptive-date-picker-state.html"><span>remember</span><wbr></wbr><span>Adaptive</span><wbr></wbr><span>Date</span><wbr></wbr><span>Picker</span><wbr></wbr><span><span>State</span></span></a></div></span></div><div></div></div></div></div><h4 class="">Throws</h4><div class="table"><div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html"><span>Illegal</span><wbr></wbr><span>Argument</span><wbr></wbr><span><span>Exception</span></span></a></div></span></div><div><div class="title"><p class="paragraph">if the initial selected date or displayed month represent a year out of the year range.</p></div></div></div></div></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="">Constructors</h2>
+        <div class="table"><a data-name="1548772879%2FConstructors%2F-1736706185" anchor-label="AdaptiveDatePickerState" id="1548772879%2FConstructors%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-togglable="CONSTRUCTOR" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-adaptive-date-picker-state.html"><span>Adaptive</span><wbr></wbr><span>Date</span><wbr></wbr><span>Picker</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1548772879%2FConstructors%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialSelectedDateMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">initialDisplayedMonthMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">yearRange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter ">initialMaterialDisplayMode<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span><span class="token punctuation">, </span></span><span class="parameter ">initialUIKitDisplayMode<span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialSelectedDateMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">initialDisplayedMonthMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">yearRange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter ">initialMaterialDisplayMode<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span><span class="token punctuation">, </span></span><span class="parameter ">initialUIKitDisplayMode<span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">initialSelectedDateMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">initialDisplayedMonthMillis<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">yearRange<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a><span class="token punctuation">, </span></span><span class="parameter ">initialMaterialDisplayMode<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span><span class="token punctuation">, </span></span><span class="parameter ">initialUIKitDisplayMode<span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="">Properties</h2>
+        <div class="table"><a data-name="-838800731%2FProperties%2F-1549305835" anchor-label="datePickerState" id="-838800731%2FProperties%2F-1549305835" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="date-picker-state.html"><span>date</span><wbr></wbr><span>Picker</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-838800731%2FProperties%2F-1549305835"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="date-picker-state.html">datePickerState</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DatePickerState///PointingToDeclaration/">DatePickerState</span></div><div class="brief "><p class="paragraph">The date picker state that this state holds.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-520372811%2FProperties%2F-1736706185" anchor-label="displayMode" id="-520372811%2FProperties%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="display-mode.html"><span>display</span><wbr></wbr><span><span>Mode</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-520372811%2FProperties%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">var </span><a href="display-mode.html">displayMode</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span></div><div class="brief "><p class="paragraph">A mutable state of <span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span> that represents the current display mode of the UI (i.e. picker or input).</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="display-mode.html">displayMode</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span></div><div class="brief "><p class="paragraph">A mutable state of <span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span> that represents the current display mode of the UI (i.e. picker or input).</p></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">var </span><a href="display-mode.html">displayMode</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span></div><div class="brief "><p class="paragraph">A mutable state of <span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span> that represents the current display mode of the UI (i.e. picker or input).</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1017300207%2FProperties%2F-1410001302" anchor-label="initialDisplayedMonthMillis" id="-1017300207%2FProperties%2F-1410001302" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><span data-unresolved-link="io.github.tbib.kadaptiveui.date_picker/AdaptiveDatePickerState/initialDisplayedMonthMillis/#/PointingToDeclaration/"><span>initial</span><wbr></wbr><span>Displayed</span><wbr></wbr><span>Month</span><wbr></wbr><span><span>Millis</span></span></span></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1017300207%2FProperties%2F-1410001302"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[apple]initial-displayed-month-millis.html">initialDisplayedMonthMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[material]initial-displayed-month-millis.html">initialDisplayedMonthMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1167265670%2FProperties%2F-1410001302" anchor-label="initialMaterialDisplayMode" id="1167265670%2FProperties%2F-1410001302" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><span data-unresolved-link="io.github.tbib.kadaptiveui.date_picker/AdaptiveDatePickerState/initialMaterialDisplayMode/#/PointingToDeclaration/"><span>initial</span><wbr></wbr><span>Material</span><wbr></wbr><span>Display</span><wbr></wbr><span><span>Mode</span></span></span></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1167265670%2FProperties%2F-1410001302"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[apple]initial-material-display-mode.html">initialMaterialDisplayMode</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[material]initial-material-display-mode.html">initialMaterialDisplayMode</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/DisplayMode///PointingToDeclaration/">DisplayMode</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-439397049%2FProperties%2F-1410001302" anchor-label="initialSelectedDateMillis" id="-439397049%2FProperties%2F-1410001302" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><span data-unresolved-link="io.github.tbib.kadaptiveui.date_picker/AdaptiveDatePickerState/initialSelectedDateMillis/#/PointingToDeclaration/"><span>initial</span><wbr></wbr><span>Selected</span><wbr></wbr><span>Date</span><wbr></wbr><span><span>Millis</span></span></span></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-439397049%2FProperties%2F-1410001302"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[apple]initial-selected-date-millis.html">initialSelectedDateMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[material]initial-selected-date-millis.html">initialSelectedDateMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1825051085%2FProperties%2F-1410001302" anchor-label="initialUIKitDisplayMode" id="-1825051085%2FProperties%2F-1410001302" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><span data-unresolved-link="io.github.tbib.kadaptiveui.date_picker/AdaptiveDatePickerState/initialUIKitDisplayMode/#/PointingToDeclaration/"><span>initial</span><wbr></wbr><span>UIKit</span><wbr></wbr><span>Display</span><wbr></wbr><span><span>Mode</span></span></span></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1825051085%2FProperties%2F-1410001302"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[apple]initial-u-i-kit-display-mode.html">initialUIKitDisplayMode</a><span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[material]initial-u-i-kit-display-mode.html">initialUIKitDisplayMode</a><span class="token operator">: </span><a href="../-u-i-kit-display-mode/index.html">UIKitDisplayMode</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-948335727%2FProperties%2F-1736706185" anchor-label="selectedDateMillis" id="-948335727%2FProperties%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="selected-date-millis.html"><span>selected</span><wbr></wbr><span>Date</span><wbr></wbr><span><span>Millis</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-948335727%2FProperties%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">var </span><a href="selected-date-millis.html">selectedDateMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">var </span><a href="selected-date-millis.html">selectedDateMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">var </span><a href="selected-date-millis.html">selectedDateMillis</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token operator">?</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="890329050%2FProperties%2F-1410001302" anchor-label="yearRange" id="890329050%2FProperties%2F-1410001302" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><span data-unresolved-link="io.github.tbib.kadaptiveui.date_picker/AdaptiveDatePickerState/yearRange/#/PointingToDeclaration/"><span>year</span><wbr></wbr><span><span>Range</span></span></span></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="890329050%2FProperties%2F-1410001302"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[apple]year-range.html">yearRange</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="[material]year-range.html">yearRange</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+        <span>© 2025 Copyright</span>
+        <span class="pull-right">
+            <span>Generated by </span>
+            <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                <span>dokka</span>
+            </a>
+        </span>
+    </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

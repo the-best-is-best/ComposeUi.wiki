@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>AdaptiveSheetState</title>
+    <link href="../../../images/logo-icon.svg" rel="icon" type="image/svg">
+    <script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js","js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+    if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    } else {
+        const savedDarkMode = JSON.parse(storage)
+        if(savedDarkMode === true) {
+            document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+    }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../styles/font-jb-sans-auto.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/clipboard.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<script type="text/javascript" src="../../../scripts/symbol-parameters-wrapper_deferred.js" defer="defer"></script>
+</head>
+<body>
+    <div class="root">
+    <nav class="navigation theme-dark" id="navigation-wrapper">
+            <a class="library-name--link" href="../../../index.html">
+                    KAdaptiveUI
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <div class="filter-section filter-section_loading" id="filter-section">
+                <button class="platform-tag platform-selector common-like" data-active=""
+                        data-filter=":KAdaptiveUI:dokkaHtml/appleMain">apple</button>
+                <button class="platform-tag platform-selector common-like" data-active=""
+                        data-filter=":KAdaptiveUI:dokkaHtml/commonMain">common</button>
+                <button class="platform-tag platform-selector common-like" data-active=""
+                        data-filter=":KAdaptiveUI:dokkaHtml/materialMain">material</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox">
+                    <div class="dropdown--header"><span>Platform filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close platform filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":KAdaptiveUI:dokkaHtml/appleMain"
+                                       data-filter=":KAdaptiveUI:dokkaHtml/appleMain"/>
+                                <span class="checkbox--icon"></span>
+                                apple
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":KAdaptiveUI:dokkaHtml/commonMain"
+                                       data-filter=":KAdaptiveUI:dokkaHtml/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":KAdaptiveUI:dokkaHtml/materialMain"
+                                       data-filter=":KAdaptiveUI:dokkaHtml/materialMain"/>
+                                <span class="checkbox--icon"></span>
+                                material
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </div>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </nav>
+        <div id="container">
+            <div class="sidebar" id="leftColumn">
+                <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                    <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                        data-role="dropdown-listbox">
+                        <div class="dropdown--header">
+                            <span>
+                                    KAdaptiveUI
+                            </span>
+                            <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                                <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                            </button>
+                        </div>
+                        <div class="sidebar--inner" id="sideMenu"></div>
+                    </ul>
+                    <div class="dropdown--overlay"></div>
+                </div>
+            </div>
+            <div id="main">
+<div class="main-content" data-page-type="classlike" id="content" pageIds="KAdaptiveUI::io.github.tbib.kadaptiveui.bottom_sheet/AdaptiveSheetState///PointingToDeclaration//-1736706185">
+  <div class="breadcrumbs"><a href="../../../index.html">KAdaptiveUI</a><span class="delimiter">/</span><a href="../index.html">io.github.tbib.kadaptiveui.bottom_sheet</a><span class="delimiter">/</span><span class="current">AdaptiveSheetState</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Adaptive</span><wbr></wbr><span>Sheet</span><wbr></wbr><span><span>State</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="androidx.compose.runtime/Stable///PointingToDeclaration/"><span class="token annotation builtin">Stable</span></span></div></div><span class="token keyword">actual </span><span class="token keyword">class </span><a href="index.html">AdaptiveSheetState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skipPartiallyExpanded<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><span data-unresolved-link="androidx.compose.ui.unit/Density///PointingToDeclaration/">Density</span><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">skipHiddenState<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="androidx.compose.runtime/Stable///PointingToDeclaration/"><span class="token annotation builtin">Stable</span></span></div></div><span class="token keyword">expect </span><span class="token keyword">class </span><a href="index.html">AdaptiveSheetState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skipPartiallyExpanded<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><span data-unresolved-link="androidx.compose.ui.unit/Density///PointingToDeclaration/">Density</span><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token operator"> = </span>SheetValue.Hidden<span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ true }<span class="token punctuation">, </span></span><span class="parameter ">skipHiddenState<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="androidx.compose.runtime/Stable///PointingToDeclaration/"><span class="token annotation builtin">Stable</span></span></div></div><span class="token keyword">actual </span><span class="token keyword">class </span><a href="index.html">AdaptiveSheetState</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skipPartiallyExpanded<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><span data-unresolved-link="androidx.compose.ui.unit/Density///PointingToDeclaration/">Density</span><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">skipHiddenState<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="CONSTRUCTOR">
+        <h2 class="">Constructors</h2>
+        <div class="table"><a data-name="473286190%2FConstructors%2F-1736706185" anchor-label="AdaptiveSheetState" id="473286190%2FConstructors%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-togglable="CONSTRUCTOR" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-adaptive-sheet-state.html"><span>Adaptive</span><wbr></wbr><span>Sheet</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="473286190%2FConstructors%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skipPartiallyExpanded<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><span data-unresolved-link="androidx.compose.ui.unit/Density///PointingToDeclaration/">Density</span><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">skipHiddenState<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skipPartiallyExpanded<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token operator"> = </span>null<span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><span data-unresolved-link="androidx.compose.ui.unit/Density///PointingToDeclaration/">Density</span><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token operator"> = </span>SheetValue.Hidden<span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span>{ true }<span class="token punctuation">, </span></span><span class="parameter ">skipHiddenState<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span></span></span><span class="token punctuation">)</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">skipPartiallyExpanded<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span><span class="token punctuation">, </span></span><span class="parameter ">density<span class="token operator">: </span><span data-unresolved-link="androidx.compose.ui.unit/Density///PointingToDeclaration/">Density</span><span class="token punctuation">, </span></span><span class="parameter ">initialValue<span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">, </span></span><span class="parameter ">confirmValueChange<span class="token operator">: </span><span class="token punctuation">(</span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">skipHiddenState<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="TYPE">
+        <h2 class="">Types</h2>
+        <div class="table"><a data-name="1068775524%2FClasslikes%2F-1736706185" anchor-label="Companion" id="1068775524%2FClasslikes%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1068775524%2FClasslikes%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="">Properties</h2>
+        <div class="table"><a data-name="1056117733%2FProperties%2F-1736706185" anchor-label="currentValue" id="1056117733%2FProperties%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="current-value.html"><span>current</span><wbr></wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1056117733%2FProperties%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="current-value.html">currentValue</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="current-value.html">currentValue</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="current-value.html">currentValue</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-48012235%2FProperties%2F-1736706185" anchor-label="isVisible" id="-48012235%2FProperties%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-visible.html"><span>is</span><wbr></wbr><span><span>Visible</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-48012235%2FProperties%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="is-visible.html">isVisible</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="is-visible.html">isVisible</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">val </span><a href="is-visible.html">isVisible</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1964699772%2FProperties%2F-1549305835" anchor-label="materialSheetState" id="-1964699772%2FProperties%2F-1549305835" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="material-sheet-state.html"><span>material</span><wbr></wbr><span>Sheet</span><wbr></wbr><span><span>State</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1964699772%2FProperties%2F-1549305835"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="material-sheet-state.html">materialSheetState</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetState///PointingToDeclaration/">SheetState</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="26740043%2FProperties%2F-1236476393" anchor-label="sheetValue" id="26740043%2FProperties%2F-1236476393" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="sheet-value.html"><span>sheet</span><wbr></wbr><span><span>Value</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="26740043%2FProperties%2F-1236476393"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="sheet-value.html">sheetValue</a><span class="token operator">: </span><span data-unresolved-link="androidx.compose.material3/SheetValue///PointingToDeclaration/">SheetValue</span></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="-866355877%2FFunctions%2F-1736706185" anchor-label="hide" id="-866355877%2FFunctions%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="hide.html"><span><span>hide</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-866355877%2FFunctions%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="hide.html"><span class="token function">hide</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Hide the bottom sheet with animation and suspend until it is fully hidden or animation has been cancelled.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="hide.html"><span class="token function">hide</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Hide the bottom sheet with animation and suspend until it is fully hidden or animation has been cancelled.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="hide.html"><span class="token function">hide</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Hide the bottom sheet with animation and suspend until it is fully hidden or animation has been cancelled.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="968740864%2FFunctions%2F-1736706185" anchor-label="show" id="968740864%2FFunctions%2F-1736706185" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain"></a>
+          <div class="table-row" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain,:KAdaptiveUI:dokkaHtml/appleMain,:KAdaptiveUI:dokkaHtml/materialMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="show.html"><span><span>show</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="968740864%2FFunctions%2F-1736706185"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/appleMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/appleMain" data-active="" data-toggle=":KAdaptiveUI:dokkaHtml/appleMain">apple</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/commonMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/commonMain" data-toggle=":KAdaptiveUI:dokkaHtml/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":KAdaptiveUI:dokkaHtml/materialMain" data-filterable-set=":KAdaptiveUI:dokkaHtml/materialMain" data-toggle=":KAdaptiveUI:dokkaHtml/materialMain">material</button></div>
+<div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/appleMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="show.html"><span class="token function">show</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Expand the bottom sheet with animation and suspend until it is PartiallyExpanded if defined else Expanded.</p></div></div><div class="content sourceset-dependent-content" data-active="" data-togglable=":KAdaptiveUI:dokkaHtml/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="show.html"><span class="token function">show</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Expand the bottom sheet with animation and suspend until it is PartiallyExpanded if defined else Expanded.</p></div></div><div class="content sourceset-dependent-content" data-togglable=":KAdaptiveUI:dokkaHtml/materialMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="show.html"><span class="token function">show</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Expand the bottom sheet with animation and suspend until it is PartiallyExpanded if defined else Expanded.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+        <span>© 2025 Copyright</span>
+        <span class="pull-right">
+            <span>Generated by </span>
+            <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                <span>dokka</span>
+            </a>
+        </span>
+    </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
