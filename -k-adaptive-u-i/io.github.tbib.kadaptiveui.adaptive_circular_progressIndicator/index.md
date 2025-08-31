@@ -1,0 +1,9 @@
+//[KAdaptiveUI](../../index.md)/[io.github.tbib.kadaptiveui.adaptive_circular_progressIndicator](index.md)
+
+# Package-level declarations
+
+## Functions
+
+| Name | Summary |
+|---|---|
+| [AdaptiveCircularProgressIndicator](-adaptive-circular-progress-indicator.md) | [common, apple, material]<br>[common]<br>@Composable<br>expect fun [AdaptiveCircularProgressIndicator](-adaptive-circular-progress-indicator.md)(modifier: Modifier = Modifier, color: Color = ProgressIndicatorDefaults.circularColor, strokeWidth: Dp = ProgressIndicatorDefaults.CircularStrokeWidth, trackColor: Color = ProgressIndicatorDefaults.circularIndeterminateTrackColor, strokeCap: StrokeCap = ProgressIndicatorDefaults.CircularIndeterminateStrokeCap)<br>[apple, material]<br>@Composable<br>actual fun [AdaptiveCircularProgressIndicator](-adaptive-circular-progress-indicator.md)(modifier: Modifier, color: Color, strokeWidth: Dp, trackColor: Color, strokeCap: StrokeCap)<br>[common]<br>@Composable<br>expect fun [AdaptiveCircularProgressIndicator](-adaptive-circular-progress-indicator.md)(progress: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html), modifier: Modifier = Modifier, color: Color = ProgressIndicatorDefaults.circularColor, strokeWidth: Dp = ProgressIndicatorDefaults.CircularStrokeWidth, trackColor: Color = ProgressIndicatorDefaults.circularIndeterminateTrackColor, strokeCap: StrokeCap = ProgressIndicatorDefaults.CircularIndeterminateStrokeCap)<br>[apple, material]<br>@Composable<br>actual fun [AdaptiveCircularProgressIndicator](-adaptive-circular-progress-indicator.md)(progress: [Float](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-float/index.html), modifier: Modifier, color: Color, strokeWidth: Dp, trackColor: Color, strokeCap: StrokeCap) |
